@@ -11,6 +11,7 @@ const EMPTY_SPOT = {
   has_outlets: false,
   capacity: 'solo',
   hours: '',
+  link: '',
   tags: '',
 };
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN?.trim();
@@ -145,8 +146,17 @@ function MapView({ spots, darkMode }) {
       popupContent.querySelector('span').textContent = spot.building;
       popupContent.querySelector('small').textContent = `${spot.quiet_level} · ${spot.capacity}`;
       popupContent.querySelectorAll('small')[1].textContent = spot.has_outlets
-        ? 'Outlets available'
-        : 'No outlets';
+        ? 'outlets available'
+        : 'no outlets';
+      if (spot.link) {
+        const locationLink = document.createElement('a');
+        locationLink.className = 'map-location-link';
+        locationLink.href = spot.link;
+        locationLink.target = '_blank';
+        locationLink.rel = 'noopener noreferrer';
+        locationLink.textContent = 'View location';
+        popupContent.appendChild(locationLink);
+      }
 
       return new mapboxgl.Marker({ color: '#d47b45' })
         .setLngLat(getSpotCoordinates(spot))
@@ -290,6 +300,7 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...newSpot,
+          link: newSpot.link.trim() || null,
           tags: newSpot.tags.split(',').map((tag) => tag.trim()).filter(Boolean),
         }),
       });
@@ -313,17 +324,6 @@ function App() {
         <p className="eyebrow">UF campus guide</p>
         <h1>StudiousSeeker</h1>
         <p className="subtitle">Explore quiet corners, collaborative tables, and everything in between.</p>
-        <button
-          className="add-spot-toggle"
-          type="button"
-          onClick={() => { setShowAddSpot(!showAddSpot); setSubmissionMessage(''); }}
-          aria-label={showAddSpot ? 'Close add study spot form' : 'Add a study spot'}
-          aria-expanded={showAddSpot}
-          aria-controls="add-spot-form"
-          title={showAddSpot ? 'Close form' : 'Add a study spot'}
-        >
-          <span aria-hidden="true">{showAddSpot ? '×' : '+'}</span>
-        </button>
       </header>
 
       {showAddSpot && (
@@ -364,6 +364,10 @@ function App() {
               Hours
               <input required maxLength="120" placeholder="e.g. 8am-10pm or 24/7" value={newSpot.hours} onChange={(event) => setNewSpot({ ...newSpot, hours: event.target.value })} />
             </label>
+            <label className="form-wide">
+              Location link <span className="field-hint">(optional)</span>
+              <input type="url" maxLength="2083" placeholder="https://maps.google.com/..." value={newSpot.link} onChange={(event) => setNewSpot({ ...newSpot, link: event.target.value })} />
+            </label>
             <label>
               Tags <span className="field-hint">(comma-separated, optional)</span>
               <input placeholder="e.g. quiet, group-friendly" value={newSpot.tags} onChange={(event) => setNewSpot({ ...newSpot, tags: event.target.value })} />
@@ -382,6 +386,17 @@ function App() {
       {submissionMessage && <p className={`submission-message ${submissionMessage.startsWith('Unable') ? 'error' : ''}`} role="status">{submissionMessage}</p>}
 
       <nav className="tabs" aria-label="Study spot views">
+        <button
+          className="add-spot-toggle"
+          type="button"
+          onClick={() => { setShowAddSpot(!showAddSpot); setSubmissionMessage(''); }}
+          aria-label={showAddSpot ? 'Close add study spot form' : 'Add a study spot'}
+          aria-expanded={showAddSpot}
+          aria-controls="add-spot-form"
+          title={showAddSpot ? 'Close form' : 'Add a study spot'}
+        >
+          <span aria-hidden="true">{showAddSpot ? '×' : '+'}</span>
+        </button>
         <button className={tab === 'map' ? 'selected' : ''} type="button" onClick={() => setTab('map')}>🌐 <span>Map view</span></button>
         <button className={tab === 'list' ? 'selected' : ''} type="button" onClick={() => setTab('list')}>☷ <span>List view</span></button>
         <button
@@ -443,8 +458,9 @@ function App() {
                 </button>
               </div>
               <p className="spot-description">{spot.description}</p>
-              <div className="spot-details"><span>{spot.quiet_level}</span><span>{spot.has_outlets ? 'Outlets' : 'No outlets'}</span><span>{spot.capacity}</span>{(spot.tags || []).map((tag) => <span key={tag}>{tag}</span>)}</div>
+              <div className="spot-details"><span>{spot.quiet_level}</span><span>{spot.has_outlets ? 'outlets' : 'no outlets'}</span><span>{spot.capacity}</span>{(spot.tags || []).map((tag) => <span key={tag}>{tag}</span>)}</div>
               <p className="spot-hours">Hours: {spot.hours}</p>
+              {spot.link && <p className="spot-location"><a href={spot.link} target="_blank" rel="noopener noreferrer">View location</a></p>}
             </article>;
           })}</div> : <div className="status">No study spots match these filters.</div>}
         </section>

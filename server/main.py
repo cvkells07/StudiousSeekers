@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import AnyHttpUrl, BaseModel, Field, StringConstraints
 
 app = FastAPI()
 SPOTS_PATH = Path(__file__).parent / "spots.json"
@@ -36,6 +36,7 @@ class SpotCreate(BaseModel):
     has_outlets: bool
     capacity: Literal["solo", "small", "large"]
     hours: ShortText
+    link: AnyHttpUrl | None = None
     tags: list[TagText] = Field(default_factory=list, max_length=20)
 
 app.add_middleware(
@@ -79,7 +80,7 @@ def get_spots():
 def create_spot(spot: SpotCreate):
     with SPOTS_LOCK:
         spots = load_spots()
-        created_spot = spot.model_dump()
+        created_spot = spot.model_dump(mode="json")
         created_spot["id"] = max((item["id"] for item in spots), default=0) + 1
         created_spot["upvotes"] = 0
         spots.append(created_spot)

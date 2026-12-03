@@ -12,7 +12,7 @@ button { cursor: pointer; }
 .map-mode .tabs { border-bottom: 0; left: auto; margin: 0; position: absolute; right: 24px; top: 22px; z-index: 6; }
 .map-mode .tabs button { background: rgba(255,255,255,.96); border: 0; border-radius: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.2); color: var(--ink); padding: 11px 16px; }
 .map-mode .tabs button { height: 38px; padding: 0; width: 40px; }
-.map-mode .tabs button:not(.theme-toggle) span { display: none; }
+.map-mode .tabs button:not(.theme-toggle):not(.add-spot-toggle) span { display: none; }
 .map-mode .tabs button.selected { background: var(--accent); color: #fff; }
 .map-mode .tabs button:first-child { font-weight: 700; }
 .map-mode .toolbar { left: 18px; margin: 0; position: absolute; top: 104px; transform: none; width: min(390px, calc(100vw - 36px)); z-index: 6; }
@@ -96,7 +96,7 @@ h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 52px); margin-top:
 .container:not(.map-mode) .tabs { border-bottom: 0; position: absolute; right: 40px; top: 24px; }
 .container:not(.map-mode) .tabs button { border: 0; border-radius: 22px; padding: 11px 16px; }
 .container:not(.map-mode) .tabs button:not(.theme-toggle) { height: 38px; padding: 0; width: 40px; }
-.container:not(.map-mode) .tabs button:not(.theme-toggle) span { display: none; }
+.container:not(.map-mode) .tabs button:not(.theme-toggle):not(.add-spot-toggle) span { display: none; }
 .container:not(.map-mode) .tabs button.selected { background: var(--accent); color: #fff; }
 .container:not(.map-mode) .toolbar { margin: 0 0 24px; max-width: 390px; position: static; transform: none; width: 100%; }
 .container:not(.map-mode) .sort-card { display: none; }
@@ -146,24 +146,24 @@ h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 52px); margin-top:
 .spot-upvote-button.is-upvoted:hover:not(:disabled) { background: #c9956e; }
 .spot-upvote-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .spot-upvote-button:disabled { cursor: wait; opacity: .7; }
-.add-spot-toggle {
+.tabs button.add-spot-toggle,
+.container:not(.map-mode) .tabs button.add-spot-toggle {
   align-items: center;
   background: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(61, 52, 40, .16);
+  border: 0;
+  border-radius: 22px;
+  box-shadow: none;
   color: #fff;
   display: inline-flex;
-  height: 42px;
+  height: 38px;
   justify-content: center;
-  position: fixed;
-  right: 190px;
-  top: 22px;
+  padding: 0;
+  position: static;
   transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
-  width: 42px;
-  z-index: 20;
+  width: 40px;
 }
-.add-spot-toggle:hover { background: var(--accent-dark); box-shadow: 0 5px 14px rgba(61, 52, 40, .22); transform: translateY(-1px); }
+.tabs button.add-spot-toggle:hover { background: var(--accent-dark); box-shadow: 0 3px 8px rgba(61, 52, 40, .2); transform: translateY(-1px); }
+.theme-dark.map-mode .tabs button.add-spot-toggle { background: var(--accent) !important; color: #fff; }
 .add-spot-toggle:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
 .add-spot-toggle span { font-size: 30px; font-weight: 300; line-height: 1; }
 .theme-dark .add-spot-toggle { color: #202b34; }
@@ -222,6 +222,14 @@ h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 52px); margin-top:
 .form-footer button:disabled { cursor: wait; opacity: .65; }
 .submission-message { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; color: var(--accent-dark); margin: 0 0 16px; padding: 10px 14px; }
 .submission-message.error { color: #9b3d2c; }
+.spot-location { margin-top: 8px !important; }
+.spot-location a, .spot-location a:visited, .map-location-link, .map-location-link:visited {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.spot-location a:hover, .spot-location a:active, .map-location-link:hover, .map-location-link:active { color: var(--accent-dark); }
+.spot-location a:focus-visible, .map-location-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .map-mode .add-spot-form, .map-mode .submission-message {
   margin: 0;
   position: absolute;
@@ -233,7 +241,6 @@ h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 52px); margin-top:
 .map-mode .add-spot-form { max-height: min(76vh, 680px); }
 .map-mode .submission-message { top: 140px; width: auto; }
 @media (max-width: 760px) {
-  .add-spot-toggle { right: 12px; top: 18px; }
   .add-spot-form { gap: 15px; max-height: 72vh; padding: 17px; }
   .form-grid { gap: 11px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-grid .form-wide { grid-column: 1 / -1; }

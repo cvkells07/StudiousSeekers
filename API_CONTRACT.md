@@ -16,6 +16,7 @@ Every study spot in our system has this shape:
   "has_outlets": true,
   "capacity": "large",
   "hours": "24/7",
+  "link": "https://maps.google.com/?q=Main+Library",
   "upvotes": 12,
   "tags": ["quiet", "outlets", "group-friendly"]
 }
@@ -32,6 +33,7 @@ Every study spot in our system has this shape:
 | `has_outlets` | boolean | `true` or `false` |
 | `capacity` | string | One of: `"solo"`, `"small"`, `"large"` |
 | `hours` | string | One of: |
+| `link` | string or `null` | Optional HTTP or HTTPS link to the study spot's location |
 | `upvotes` | number | Starts at 0, incremented by the boost feature |
 | `tags` | array of strings | Flexible list for anything else worth filtering by |
 
@@ -66,11 +68,12 @@ Adds a study spot using the user-provided characteristics from the data model. T
   "has_outlets": true,
   "capacity": "large",
   "hours": "24/7",
+  "link": "https://maps.google.com/?q=Main+Library",
   "tags": ["quiet", "outlets"]
 }
 ```
 
-`name`, `description`, `building`, and `hours` must be non-empty strings. The allowed `quiet_level` values are `"silent"`, `"quiet"`, `"moderate"`, and `"loud"`; `capacity` must be `"solo"`, `"small"`, or `"large"`; `has_outlets` must be a boolean. `tags` is an optional array of up to 20 non-empty strings (40 characters each). Text limits are 120 characters for `name`, `building`, and `hours`, and 500 for `description`.
+`name`, `description`, `building`, and `hours` must be non-empty strings. The allowed `quiet_level` values are `"silent"`, `"quiet"`, `"moderate"`, and `"loud"`; `capacity` must be `"solo"`, `"small"`, or `"large"`; `has_outlets` must be a boolean. `link` is optional and, when provided, must be a valid HTTP or HTTPS URL. `tags` is an optional array of up to 20 non-empty strings (40 characters each). Text limits are 120 characters for `name`, `building`, and `hours`, and 500 for `description`.
 
 **Response (201):** the created Study Spot object, including its server-assigned `id` and `upvotes: 0`.
 
