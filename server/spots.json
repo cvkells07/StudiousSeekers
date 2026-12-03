@@ -9,7 +9,7 @@
     "has_outlets": true,
     "capacity": "large",
     "hours": "24/5",
-    "upvotes": 0,
+    "upvotes": 1,
     "tags": [
       "group-friendly"
     ],
@@ -381,7 +381,7 @@
     "has_outlets": true,
     "capacity": "solo",
     "hours": "24/7",
-    "upvotes": 12,
+    "upvotes": 13,
     "tags": [
       "plaza-view",
       "natural-light",
