@@ -42,6 +42,15 @@ function getSpotCoordinates(spot) {
   return BUILDING_COORDINATES[building] || [-82.34772, 29.64604];
 }
 
+function getSpotMapsLink(spot) {
+  if (typeof spot.link === 'string' && /^https:\/\/(maps\.app\.goo\.gl|www\.google\.com|google\.com)\//i.test(spot.link)) {
+    return spot.link;
+  }
+
+  const [longitude, latitude] = getSpotCoordinates(spot);
+  return `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+}
+
 function Filters({ filters, setFilters, onClear }) {
   const update = (key, value, checked) => {
     setFilters((current) => ({
@@ -148,17 +157,38 @@ function MapView({ spots, darkMode }) {
         popupContent.appendChild(image);
         popupImage = image;
       }
+
+      // Heading: name + Google Maps link (from feature/images)
+      const heading = document.createElement('div');
+      heading.className = 'map-popup-heading';
+
       const name = document.createElement('h3');
       name.className = 'map-popup-name';
       name.textContent = spot.name;
-      popupContent.appendChild(name);
+      heading.appendChild(name);
+
+      const mapsLink = document.createElement('a');
+      mapsLink.className = 'map-popup-link';
+      mapsLink.target = '_blank';
+      mapsLink.rel = 'noopener noreferrer';
+      mapsLink.href = getSpotMapsLink(spot);
+      mapsLink.setAttribute('aria-label', `Open ${spot.name} in Google Maps`);
+      mapsLink.title = 'Open in Google Maps';
+      mapsLink.innerHTML =
+        '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>';
+      heading.appendChild(mapsLink);
+
+      popupContent.appendChild(heading);
+
       const building = document.createElement('span');
       building.className = 'map-popup-building';
       building.textContent = spot.building;
       popupContent.appendChild(building);
+
       const details = document.createElement('small');
       details.textContent = `${spot.quiet_level} · ${spot.capacity}`;
       popupContent.appendChild(details);
+
       const outlets = document.createElement('small');
       outlets.textContent = spot.has_outlets ? 'Outlets available' : 'No outlets';
       popupContent.appendChild(outlets);

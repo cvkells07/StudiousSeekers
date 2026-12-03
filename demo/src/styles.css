@@ -90,6 +90,12 @@ h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 52px); margin-top:
 .map-mode .mapboxgl-ctrl-group { box-shadow: 0 3px 12px rgba(0,0,0,.24); }
 .map-mode .mapboxgl-ctrl-bottom-left { bottom: 8px; left: 10px; }
 .map-mode .mapboxgl-ctrl-bottom-right { bottom: 8px; right: 10px; }
+.map-popup-heading { align-items: flex-start; display: flex; gap: 12px; justify-content: space-between; }
+.map-popup-link { align-items: center; aspect-ratio: 1; background: #eee3cd; border-radius: 50%; color: #754322; display: inline-flex; flex: none; height: 28px; justify-content: center; justify-self: end; margin-top: 4px; max-width: 28px; min-width: 28px; padding: 0; text-decoration: none; width: 28px; }
+.map-popup-link svg { fill: none; height: 17px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8; width: 17px; }
+.map-popup-link:hover { background: #e4d7c1; }
+.map-popup-link:focus-visible { outline: 3px solid #754322; outline-offset: 2px; }
+.theme-dark .map-popup-link { color: #754322; }
 .container:not(.map-mode) { max-width: none; padding: 0 40px 48px; }
 .container:not(.map-mode) .page-header { align-items: flex-start; background: var(--paper); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; margin: 0 -40px 18px; min-height: 132px; padding: 20px 40px; }
 .container:not(.map-mode) .page-header h1 { color: var(--ink); font-size: 42px; }
