@@ -42,6 +42,15 @@ function getSpotCoordinates(spot) {
   return BUILDING_COORDINATES[building] || [-82.34772, 29.64604];
 }
 
+function getSpotMapsLink(spot) {
+  if (typeof spot.link === 'string' && /^https:\/\/(maps\.app\.goo\.gl|www\.google\.com|google\.com)\//i.test(spot.link)) {
+    return spot.link;
+  }
+
+  const [longitude, latitude] = getSpotCoordinates(spot);
+  return `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+}
+
 function Filters({ filters, setFilters, onClear }) {
   const update = (key, value, checked) => {
     setFilters((current) => ({
@@ -136,13 +145,24 @@ function MapView({ spots, darkMode }) {
       const popupContent = document.createElement('div');
       popupContent.className = 'map-popup';
       popupContent.innerHTML = `
-        <strong></strong>
-        <span></span>
+        <div class="map-popup-heading">
+          <strong></strong>
+        </div>
+        <span class="map-popup-building"></span>
         <small></small>
         <small></small>
+        <a class="map-popup-link" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
       `;
       popupContent.querySelector('strong').textContent = spot.name;
-      popupContent.querySelector('span').textContent = spot.building;
+      const mapsLink = popupContent.querySelector('.map-popup-link');
+      mapsLink.href = getSpotMapsLink(spot);
+      mapsLink.setAttribute('aria-label', `Open ${spot.name} in Google Maps`);
+      mapsLink.title = 'Open in Google Maps';
+      popupContent.querySelector('.map-popup-building').textContent = spot.building;
       popupContent.querySelector('small').textContent = `${spot.quiet_level} · ${spot.capacity}`;
       popupContent.querySelectorAll('small')[1].textContent = spot.has_outlets
         ? 'Outlets available'
